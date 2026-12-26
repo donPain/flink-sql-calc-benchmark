@@ -1,0 +1,5 @@
+target/
+__pycache__/
+*.csv
+!results.csv
+.DS_Store
