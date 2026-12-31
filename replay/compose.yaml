@@ -1,0 +1,20 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+    tmpfs: ["/data"]
+  check:
+    image: python:3.12-alpine
+    working_dir: /test
+    volumes: ["./:/test:ro"]
+    command: ["python", "-B", "redis_check.py"]
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      redis:
+        condition: service_healthy
